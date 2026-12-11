@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Vibes & Indefinite Pronouns | Teen ESL Lesson (A2+/B1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        pine: {
+                            700: '#1B4338',
+                            800: '#14332A',
+                            900: '#0F2922',
+                            950: '#091A15',
+                        },
+                        parchment: {
+                            50: '#FAF6F0',
+                            100: '#F3ECE0',
+                            200: '#E7DCC8',
+                            300: '#D6C4A6',
+                        },
+                        cranberry: {
+                            400: '#DC5B58',
+                            500: '#C83E3B',
+                            600: '#A82E2B',
+                        },
+                        champagne: {
+                            300: '#E6C384',
+                            400: '#D4A359',
+                            500: '#B9873D',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #1E293B;
+            background-image:
+                radial-gradient(rgba(212, 163, 89, 0.22) 1px, transparent 1px),
+                radial-gradient(rgba(15, 41, 34, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* 3D Flip Card Effect */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.65s cubic-bezier(0.34, 1.36, 0.64, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Stamp Animation */
+        @keyframes stampSlam {
+            0% { transform: scale(2.8) rotate(-22deg); opacity: 0; }
+            65% { transform: scale(0.92) rotate(-7deg); opacity: 1; }
+            85% { transform: scale(1.04) rotate(-10deg); }
+            100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+        }
+        .stamp-animate {
+            animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Confetti particle animation */
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(220px) rotate(540deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: confettiFall 1.8s ease-out forwards;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cranberry-500 selection:text-white">
+
+    <!-- Top Navigation & Progress Header -->
+    <header class="sticky top-0 z-40 bg-pine-900 text-parchment-50 border-b border-pine-700 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Lesson Title & Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cranberry-500 text-parchment-50 flex items-center justify-center shadow-md border border-champagne-400/50">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-champagne-300"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-champagne-400/20 text-champagne-300 border border-champagne-400/30">Teens 13–14 • A2+/B1</span>
+                            <span class="font-mono text-xs text-parchment-200/80 hidden sm:inline">45–60 Mins</span>
+                        </div>
+                        <h1 class="font-serif text-lg sm:text-xl font-bold text-parchment-50 leading-tight">
+                            Holiday Vibes & <span class="text-champagne-400 italic">Indefinite Pronouns</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Progress Bar & Teacher Mode Toggle -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex flex-col items-end mr-2">
+                        <span class="font-mono text-xs text-parchment-200" id="progressText">Stage 1 of 9</span>
+                        <div class="w-36 h-2 bg-pine-950 rounded-full overflow-hidden mt-1 border border-pine-700">
+                            <div id="progressBar" class="h-full bg-gradient-to-r from-cranberry-500 to-champagne-400 transition-all duration-300" style="width: 11.1%"></div>
+                        </div>
+                    </div>
+
+                    <button id="teacherModeBtn" onclick="toggleTeacherMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all shadow-sm bg-pine-800 border-champagne-400/40 text-parchment-50 hover:bg-pine-700">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-champagne-400"></i>
+                        <span>Teacher's Guide: <strong id="teacherStatus" class="font-mono text-champagne-300">OFF</strong></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 9-Stage Horizontal Navigation Pills -->
+            <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="stageNav" aria-label="Lesson Stages">
+                <!-- Rendered via JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Teacher Methodological Banner (Shown when Teacher's Guide is ON) -->
+        <div id="teacherBox" class="hidden mb-6 rounded-2xl bg-pine-900 text-parchment-50 p-5 shadow-xl border-l-4 border-champagne-400">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 text-champagne-400 font-mono font-bold text-xs uppercase tracking-widest">
+                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    <span>Teacher's Methodological Guide & Answer Key</span>
+                </div>
+                <span id="teacherTiming" class="font-mono text-xs font-semibold bg-pine-700 text-champagne-300 px-3 py-1 rounded-full">⏱️ 5 mins</span>
+            </div>
+            <p id="teacherAim" class="text-sm sm:text-base font-semibold text-parchment-50"></p>
+            <div id="teacherTips" class="mt-3 pt-3 border-t border-pine-700 text-xs sm:text-sm text-parchment-200 space-y-1.5"></div>
+        </div>
+
+        <!-- Active Stage Container -->
+        <div id="stageContent" class="space-y-6"></div>
+
+        <!-- Bottom Prev/Next Navigation -->
+        <div class="mt-10 pt-6 border-t border-parchment-200 flex items-center justify-between gap-4">
+            <button id="prevBtn" onclick="changeStage(-1)" class="flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-white border border-parchment-300 text-pine-900 hover:bg-parchment-100 disabled:opacity-40 disabled:pointer-events-none transition shadow-xs">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>Previous Stage</span>
+            </button>
+
+            <span class="font-mono text-xs text-slate-500 hidden sm:inline">Winter Editorial ESL Module • 2026</span>
+
+            <button id="nextBtn" onclick="changeStage(1)" class="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-cranberry-500 text-white hover:bg-cranberry-600 disabled:opacity-40 disabled:pointer-events-none transition shadow-md">
+                <span id="nextBtnText">Next Stage</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Custom Non-Blocking Toast Notification -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-pine-900 text-parchment-50 px-5 py-3.5 rounded-2xl shadow-2xl border border-champagne-400/50 flex items-center gap-3 max-w-sm">
+            <span id="toastIcon" class="text-xl">🎄</span>
+            <p id="toastMessage" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Interactive Tooltip Modal for Reading Words -->
+    <div id="wordModal" class="fixed inset-0 z-50 bg-pine-950/60 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeWordModal()">
+        <div class="bg-parchment-50 rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-champagne-400/60" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <span id="modalBadge" class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cranberry-500/15 text-cranberry-600">Holiday Glossary</span>
+                <button onclick="closeWordModal()" class="p-1.5 rounded-lg hover:bg-parchment-200 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="flex items-center gap-3 mb-2">
+                <span id="modalEmoji" class="text-3xl">🎁</span>
+                <div>
+                    <h3 id="modalWord" class="font-serif text-2xl font-bold text-pine-900"></h3>
+                    <p id="modalPhonetic" class="font-mono text-xs text-slate-500"></p>
+                </div>
+            </div>
+            <p id="modalDef" class="text-slate-700 text-sm sm:text-base mt-3 leading-relaxed"></p>
+            <div class="mt-4 p-3.5 rounded-xl bg-white border border-parchment-200">
+                <span class="font-mono text-[11px] font-bold text-pine-800 uppercase block mb-1">Example in Context:</span>
+                <p id="modalExample" class="text-sm italic text-slate-800"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. METHODOLOGICAL LESSON DATA
+        // ==========================================
+        const STAGES = [
+            {
+                id: 0,
+                shortTitle: "1. Warm-Up",
+                fullTitle: "Warm-Up: Holiday Hot Takes",
+                icon: "flame",
+                timing: "5 mins",
+                aim: "Activate holiday schemata, lower teen inhibition, and spark lively opinion sharing.",
+                tips: [
+                    "Ask the student to vote quickly on each 'Unpopular Holiday Opinion' and defend their choice in 1-2 sentences.",
+                    "Encourage playful debate—there are no right answers!"
+                ]
+            },
+            {
+                id: 1,
+                shortTitle: "2. Intro",
+                fullTitle: "Intro: Mystery Christmas Traditions",
+                icon: "gift",
+                timing: "5 mins",
+                aim: "Generate curiosity about global holiday traditions and subtly introduce indefinite pronouns ('everyone', 'nobody', 'somewhere').",
+                tips: [
+                    "Before flipping the 3 gift boxes, have the student vote on the prediction poll ('Which one is 100% real?').",
+                    "Reveal the twist: ALL THREE traditions are 100% real! Ask which one they would try."
+                ]
+            },
+            {
+                id: 2,
+                shortTitle: "3. Vocabulary",
+                fullTitle: "Vocabulary: Festive & Holiday Buzzwords",
+                icon: "book-open",
+                timing: "10 mins",
+                aim: "Pre-teach 8 teen-relevant holiday words/phrases needed for the story via Controlled, Semi-Controlled, and Freer tasks.",
+                tips: [
+                    "Drill word stress on 'AWK-ward', 'tra-DI-tion', and 'WISH-list'.",
+                    "3a Controlled Answers: 1. last-minute, 2. Secret Santa, 3. wishlist, 4. awkward, 5. wrapping paper, 6. cozy, 7. tradition, 8. festive spirit.",
+                    "3b Group Chat Answers: 1. festive spirit, 2. Secret Santa, 3. wishlist, 4. last-minute, 5. wrapping paper, 6. awkward."
+                ]
+            },
+            {
+                id: 3,
+                shortTitle: "4. Pre-Reading",
+                fullTitle: "Pre-Reading: Predicting the Drama",
+                icon: "search",
+                timing: "3 mins",
+                aim: "Build anticipation and activate predictive reading strategies using visual story clues.",
+                tips: [
+                    "Look at the 3 clues (melted chocolate, missing name tag, crowded mall on Dec 24) and ask the student to predict what goes wrong at Leo's school."
+                ]
+            },
+            {
+                id: 4,
+                shortTitle: "5. Reading",
+                fullTitle: "Reading: The Secret Santa Disaster",
+                icon: "file-text",
+                timing: "7 mins",
+                aim: "Read a teen first-person narrative for gist and detail while noticing indefinite pronouns in natural context.",
+                tips: [
+                    "First read for gist (check predictions from Stage 4). Then click 'Highlight Indefinite Pronouns' to notice the target grammar in green/gold!"
+                ]
+            },
+            {
+                id: 5,
+                shortTitle: "6. Post-Reading",
+                fullTitle: "Post-Reading: Fact Check & Debate",
+                icon: "check-circle-2",
+                timing: "5 mins",
+                aim: "Verify detailed comprehension (True / False / Doesn't Say) and personalize the story theme.",
+                tips: [
+                    "Answers: 1. False (he forgot until Dec 24), 2. True, 3. Doesn't Say (price isn't mentioned), 4. False (no name tag was on it), 5. True.",
+                    "Use 'Teen Table Talk' to elicit personal stories about awkward gifts."
+                ]
+            },
+            {
+                id: 6,
+                shortTitle: "7. Grammar",
+                fullTitle: "Grammar Lab: Indefinite Pronouns",
+                icon: "flask-conical",
+                timing: "12 mins",
+                aim: "Clarify form and usage of Every-/Some-/Any-/No- pronouns, emphasizing singular verb agreement and avoiding double negatives.",
+                tips: [
+                    "7a Controlled Answers: 1. Everyone, 2. anything, 3. somewhere, 4. nobody, 5. everything, 6. anywhere.",
+                    "7b Fix the Teen Texts Answers: 1. 'Everyone IS coming' (singular verb), 2. 'didn't buy ANYTHING' or 'bought NOTHING' (no double negative), 3. 'NOWHERE to sit' (affirmative verb + no-), 4. 'Did ANYONE see' (question)."
+                ]
+            },
+            {
+                id: 7,
+                shortTitle: "8. Speaking",
+                fullTitle: "Speaking: 2-Minute Festive Challenge",
+                icon: "mic",
+                timing: "8 mins",
+                aim: "Promote spontaneous oral fluency combining indefinite pronouns and holiday vocabulary under a fun time challenge.",
+                tips: [
+                    "Spin/pick a scenario card, set the 60s or 90s timer, and challenge the student to tick off the target phrases as they speak!"
+                ]
+            },
+            {
+                id: 8,
+                shortTitle: "9. Wrap-Up",
+                fullTitle: "Wrap-Up: Holiday Boarding Pass / Exit Ticket",
+                icon: "award",
+                timing: "5 mins",
+                aim: "Consolidate key takeaways, encourage self-reflection, and end the lesson with a celebratory milestone.",
+                tips: [
+                    "Have the student read their completed exit ticket prompts aloud before stamping their 2026 Holiday English Master badge!"
+                ]
+            }
+        ];
+
+        const HOT_TAKES = [
+            {
+                id: "gifts",
+                a: { title: "Open 1 Gift on Dec 24 🎁", desc: "Sneak a peek the night before!" },
+                b: { title: "Wait Until Christmas Morning ☀️", desc: "Full patience = maximum hype" },
+                prompt: "What's the earliest time you've ever woken up on Christmas morning?"
+            },
+            {
+                id: "movies",
+                a: { title: "Home Alone Every Year 🏠", desc: "Classic traps never get old" },
+                b: { title: "New Netflix Holiday Movies 🎬", desc: "Fresh teen drama & plot twists" },
+                prompt: "Which holiday movie or series is an absolute 10/10 for you?"
+            },
+            {
+                id: "fit",
+                a: { title: "Ugly Christmas Sweaters 🧶", desc: "Loud, chaotic, and iconic" },
+                b: { title: "Cozy Aesthetic Hoodies 🤎", desc: "Warm, neutral, comfy vibes" },
+                prompt: "What is your ideal winter break outfit?"
+            },
+            {
+                id: "music",
+                a: { title: "Holiday Music in November 🎶", desc: "Play Mariah Carey immediately!" },
+                b: { title: "Strictly December Only 📅", desc: "Respect autumn first!" },
+                prompt: "Is there a Christmas song you secretly love or can't stand?"
+            }
+        ];
+
+        const MYSTERY_TRADITIONS = [
+            {
+                country: "Japan 🇯🇵",
+                title: "Kentucky Fried Christmas",
+                teaser: "Millions of families book a famous fast-food bucket months in advance for Dec 25!",
+                detail: "100% REAL! Since a clever 1974 marketing campaign ('Kurisumasu ni wa Kentakkii!'), around 3.6 million Japanese families celebrate Christmas dinner with crispy KFC chicken and strawberry shortcake."
+            },
+            {
+                country: "Venezuela 🇻🇪",
+                title: "Roller-Skating to Morning Mass",
+                teaser: "Cars are banned from city streets early in the morning so teens can skate together!",
+                detail: "100% REAL! In Caracas, roads are closed to traffic before 8 AM between Dec 16–24 so everyone can roller-skate safely to morning church service, followed by street food and music."
+            },
+            {
+                country: "Ukraine 🇺🇦",
+                title: "Sparkling Spiderwebs on the Tree",
+                teaser: "Instead of only glass balls, people hang shimmering silver spiderwebs for good luck!",
+                detail: "100% REAL! Inspired by a folk tale where a kind poor family woke up to find a spider had spun silver and gold webs across their tree, shiny 'pavuchky' ornaments symbolize good fortune."
+            }
+        ];
+
+        const VOCAB_ITEMS = [
+            {
+                word: "Secret Santa",
+                phonetic: "/ˌsiː.krət ˈsæn.tə/ (noun)",
+                emoji: "🎅",
+                def: "A holiday game where everyone in a group randomly picks a name and buys a gift for that person without revealing who they are.",
+                example: "Our English class is doing Secret Santa with a $10 budget."
+            },
+            {
+                word: "festive spirit",
+                phonetic: "/ˈfes.tɪv ˈspɪr.ɪt/ (noun phrase)",
+                emoji: "✨",
+                def: "A happy, excited, generous mood that people feel during the holiday season.",
+                example: "Fairy lights and hot chocolate instantly put me in the festive spirit."
+            },
+            {
+                word: "last-minute",
+                phonetic: "/ˌlɑːstˈmɪn.ɪt/ (adjective)",
+                emoji: "⏰",
+                def: "Done at the latest possible time, right before a deadline or event.",
+                example: "The mall is total chaos on December 24 because of last-minute shoppers."
+            },
+            {
+                word: "wishlist",
+                phonetic: "/ˈwɪʃ.lɪst/ (noun)",
+                emoji: "📝",
+                def: "A list of gifts or things that someone hopes to receive.",
+                example: "New wireless headphones are at the top of my Christmas wishlist."
+            },
+            {
+                word: "awkward",
+                phonetic: "/ˈɔː.kwərd/ (adjective)",
+                emoji: "😬",
+                def: "Embarrassing, uncomfortable, or socially clumsy.",
+                example: "It was super awkward when I forgot my cousin's name at dinner."
+            },
+            {
+                word: "tradition",
+                phonetic: "/trəˈdɪʃ.ən/ (noun)",
+                emoji: "🕯️",
+                def: "A custom, belief, or activity passed down and repeated every year.",
+                example: "Watching movies in matching pajamas is our favorite family tradition."
+            },
+            {
+                word: "cozy",
+                phonetic: "/ˈkəʊ.zi/ (adjective)",
+                emoji: "🧣",
+                def: "Warm, comfortable, and relaxing—especially when it's cold outside.",
+                example: "Nothing beats a cozy blanket and peppermint tea on a snowy evening."
+            },
+            {
+                word: "wrapping paper",
+                phonetic: "/ˈræp.ɪŋ ˌpeɪ.pər/ (noun)",
+                emoji: "🎀",
+                def: "Colorful decorative paper used to cover gifts before giving them.",
+                example: "I ran out of wrapping paper, so I used comic pages from a newspaper!"
+            }
+        ];
+
+        const VOCAB_CONTROLLED = [
+            { q: "I always leave my shopping until December 24—I'm such a ______ buyer!", opts: ["cozy", "last-minute", "wishlist"], ans: "last-minute" },
+            { q: "Nobody knows who bought my present because we played ______ at school.", opts: ["Secret Santa", "wrapping paper", "tradition"], ans: "Secret Santa" },
+            { q: "Put your top three gift ideas on your ______ so your friends have clues.", opts: ["awkward", "festive spirit", "wishlist"], ans: "wishlist" },
+            { q: "There was an ______ silence when two people opened the exact same socks.", opts: ["awkward", "cozy", "last-minute"], ans: "awkward" },
+            { q: "My dog ripped the shiny gold ______ off my present before I even woke up!", opts: ["tradition", "wrapping paper", "Secret Santa"], ans: "wrapping paper" },
+            { q: "Lighting cinnamon candles makes my bedroom feel super warm and ______.", opts: ["awkward", "cozy", "last-minute"], ans: "cozy" }
+        ];
+
+        const GRAMMAR_CONTROLLED = [
+            {
+                q: "1. ______ in my class is excited about the winter break!",
+                opts: ["Everyone", "Anyone", "Nowhere"],
+                ans: "Everyone",
+                rule: "Affirmative sentence referring to all people ('Everyone' takes singular verb 'is')."
+            },
+            {
+                q: "2. I checked my bag twice, but I didn't find ______ inside.",
+                opts: ["nothing", "anything", "something"],
+                ans: "anything",
+                rule: "Negative verb ('didn't find') requires 'anything'—never use double negatives!"
+            },
+            {
+                q: "3. Let's go ______ warm and drink hot chocolate after ice skating.",
+                opts: ["anywhere", "nowhere", "somewhere"],
+                ans: "somewhere",
+                rule: "Affirmative suggestion/plan for a place uses 'somewhere'."
+            },
+            {
+                q: "4. The classroom was totally empty—______ remembered to lock the door!",
+                opts: ["nobody", "anybody", "everywhere"],
+                ans: "nobody",
+                rule: "Affirmative verb ('remembered') + negative meaning ('zero people') = 'nobody'."
+            },
+            {
+                q: "5. Don't worry! ______ is ready for tonight's holiday party.",
+                opts: ["Everything", "Anything", "Somewhere"],
+                ans: "Everything",
+                rule: "All things = 'Everything' (used with singular verb 'is')."
+            },
+            {
+                q: "6. Is there ______ left to buy gifts at 9 PM on Christmas Eve?",
+                opts: ["somewhere", "anywhere", "nowhere"],
+                ans: "anywhere",
+                rule: "Questions about places typically use 'anywhere'."
+            }
+        ];
+
+        const TEXT_ERRORS = [
+            {
+                sender: "Maya 🎄",
+                bad: "OMG guys, everyone ARE coming to my holiday movie night!!",
+                options: [
+                    "OMG guys, everyone IS coming to my holiday movie night!!",
+                    "OMG guys, anyone are coming to my holiday movie night!!",
+                    "OMG guys, nobody aren't coming to my holiday movie night!!"
+                ],
+                ans: 0,
+                why: "'Everyone' always takes a SINGULAR verb ('is', not 'are')."
+            },
+            {
+                sender: "Jake 🛹",
+                bad: "Help!! It's Dec 24 and I didn't buy nothing for Secret Santa 😭",
+                options: [
+                    "Help!! It's Dec 24 and I didn't buy anything for Secret Santa 😭",
+                    "Help!! It's Dec 24 and I didn't buy something for Secret Santa 😭",
+                    "Help!! It's Dec 24 and I bought anything for Secret Santa 😭"
+                ],
+                ans: 0,
+                why: "Avoid double negatives! Use 'didn't buy anything' (or 'bought nothing')."
+            },
+            {
+                sender: "Chloe ✨",
+                bad: "The mall is packed! There is anywhere to sit in the food court.",
+                options: [
+                    "The mall is packed! There is nowhere to sit in the food court.",
+                    "The mall is packed! There is everywhere to sit in the food court.",
+                    "The mall is packed! There isn't nowhere to sit in the food court."
+                ],
+                ans: 0,
+                why: "With an affirmative verb ('There is'), use 'nowhere' to mean zero places."
+            },
+            {
+                sender: "Leo 🎧",
+                bad: "Did someone see my silver wrapping paper? I can't find it!",
+                options: [
+                    "Did anyone see my silver wrapping paper? I can't find it!",
+                    "Did no one see my silver wrapping paper? I can't find it!",
+                    "Did everyone saw my silver wrapping paper? I can't find it!"
+                ],
+                ans: 0,
+                why: "In standard open questions when we don't know the answer, use 'anyone'."
+            }
+        ];
+
+        const ALL_INDEFINITE_PRONOUNS = [
+            "everyone", "everybody", "everything", "everywhere",
+            "someone", "somebody", "something", "somewhere",
+            "anyone", "anybody", "anything", "anywhere",
+            "no one", "nobody", "nothing", "nowhere"
+        ];
+
+        // ==========================================
+        // 2. PERSISTENT INTERACTIVE STATE
+        // ==========================================
+        let currentStage = 0;
+        let teacherMode = false;
+
+        const state = {
+            hotTakes: {},
+            traditionPoll: null,
+            flippedGifts: {},
+            vocabTab: 'cards',
+            flippedVocab: {},
+            vocabControlledAns: {},
+            vocabControlledChecked: false,
+            groupChatAns: ["", "", "", "", "", ""],
+            groupChatChecked: false,
+            vibeCardText: "",
+            predictions: [false, false, false],
+            highlightPronounsInReading: false,
+            postReadingAns: {},
+            postReadingChecked: false,
+            grammarTab: 'matrix',
+            selectedMatrixCell: null,
+            grammarControlledAns: {},
+            grammarControlledChecked: false,
+            textFixAns: {},
+            textFixChecked: false,
+            mysteryText: "",
+            speakingIdx: 0,
+            speakingChecklist: [false, false, false, false],
+            timerDuration: 60,
+            timerRemaining: 60,
+            timerRunning: false,
+            timerInterval: null,
+            lessonRating: 5,
+            exitLearned: "",
+            exitWinterPlan: "",
+            badgeStamped: false
+        };
+
+        // ==========================================
+        // 3. CORE NAVIGATION & TEACHER GUIDE
+        // ==========================================
+        function init() {
+            renderStageNav();
+            renderCurrentStage();
+            lucide.createIcons();
+        }
+
+        function toggleTeacherMode() {
+            teacherMode = !teacherMode;
+            const btn = document.getElementById('teacherModeBtn');
+            const status = document.getElementById('teacherStatus');
+            const box = document.getElementById('teacherBox');
+
+            if (teacherMode) {
+                status.textContent = "ON";
+                btn.classList.remove('bg-pine-800');
+                btn.classList.add('bg-cranberry-600', 'border-champagne-300');
+                box.classList.remove('hidden');
+                showToast("Teacher's Guide ON: Aims, timing & answer keys unlocked.", "👩‍🏫");
+            } else {
+                status.textContent = "OFF";
+                btn.classList.add('bg-pine-800');
+                btn.classList.remove('bg-cranberry-600', 'border-champagne-300');
+                box.classList.add('hidden');
+            }
+            updateTeacherBanner();
+        }
+
+        function updateTeacherBanner() {
+            const st = STAGES[currentStage];
+            document.getElementById('teacherTiming').textContent = `⏱️ ${st.timing}`;
+            document.getElementById('teacherAim').textContent = `🎯 Stage Aim: ${st.aim}`;
+            document.getElementById('teacherTips').innerHTML = st.tips.map(tip =>
+                `<div class="flex items-start gap-2"><span class="text-champagne-400 font-bold">•</span><span>${tip}</span></div>`
+            ).join('');
+        }
+
+        function renderStageNav() {
+            const nav = document.getElementById('stageNav');
+            nav.innerHTML = STAGES.map((st, idx) => {
+                const active = idx === currentStage;
+                const done = idx < currentStage;
+                return `
+                    <button onclick="goToStage(${idx})"
+                        class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                            active
+                                ? 'bg-cranberry-500 text-white shadow-xs ring-1 ring-champagne-300'
+                                : done
+                                    ? 'bg-pine-700 text-champagne-300 hover:bg-pine-700/80'
+                                    : 'bg-pine-800/80 text-parchment-200 hover:bg-pine-700'
+                        }">
+                        <i data-lucide="${st.icon}" class="w-3.5 h-3.5 ${active ? 'text-champagne-300' : 'text-champagne-400'}"></i>
+                        <span>${st.shortTitle}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function goToStage(idx) {
+            if (idx < 0 || idx >= STAGES.length) return;
+            stopTimer();
+            currentStage = idx;
+            renderStageNav();
+            renderCurrentStage();
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeStage(delta) {
+            goToStage(currentStage + delta);
+        }
+
+        function updateProgress() {
+            const pct = ((currentStage + 1) / STAGES.length) * 100;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressText').textContent = `Stage ${currentStage + 1} of ${STAGES.length}`;
+
+            document.getElementById('prevBtn').disabled = currentStage === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            const nextTxt = document.getElementById('nextBtnText');
+            if (currentStage === STAGES.length - 1) {
+                nextBtn.disabled = true;
+                nextTxt.textContent = "Lesson Complete";
+            } else {
+                nextBtn.disabled = false;
+                nextTxt.textContent = "Next Stage";
+            }
+        }
+
+        function showToast(msg, icon = "🎄") {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            banner.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                banner.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // ==========================================
+        // 4. STAGE RENDERERS (1 TO 9)
+        // ==========================================
+        function renderCurrentStage() {
+            updateTeacherBanner();
+            const container = document.getElementById('stageContent');
+            const st = STAGES[currentStage];
+
+            const stageHeader = `
+                <div class="pb-1">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-cranberry-600">
+                        Stage ${currentStage + 1} of 9 • ${st.timing}
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pine-900 mt-0.5">${st.fullTitle}</h2>
+                </div>
+            `;
+
+            let body = '';
+            switch (currentStage) {
+                case 0: body = renderStage1(); break;
+                case 1: body = renderStage2(); break;
+                case 2: body = renderStage3(); break;
+                case 3: body = renderStage4(); break;
+                case 4: body = renderStage5(); break;
+                case 5: body = renderStage6(); break;
+                case 6: body = renderStage7(); break;
+                case 7: body = renderStage8(); break;
+                case 8: body = renderStage9(); break;
+            }
+
+            container.innerHTML = stageHeader + body;
+            lucide.createIcons();
+        }
+
+        // --- STAGE 1: WARM-UP ---
+        function renderStage1() {
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                    <p class="text-slate-600 text-sm sm:text-base mb-6">
+                        🔥 <strong>Unpopular Holiday Opinions:</strong> Pick your side on each debate card below and tell your teacher or partner <em>why</em>!
+                    </p>
+                    <div class="space-y-5">
+                        ${HOT_TAKES.map((item, idx) => {
+                            const picked = state.hotTakes[item.id];
+                            return `
+                                <div class="p-4 sm:p-5 rounded-2xl bg-parchment-50 border border-parchment-200">
+                                    <div class="font-mono text-xs font-bold uppercase text-pine-800 mb-3">Hot Take #${idx + 1}</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <button onclick="pickHotTake('${item.id}', 'a')" class="text-left p-4 rounded-xl border-2 transition-all ${
+                                            picked === 'a'
+                                                ? 'border-cranberry-500 bg-cranberry-500/10 shadow-xs'
+                                                : 'border-parchment-200 bg-white hover:border-pine-700'
+                                        }">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-bold text-pine-900 text-base">${item.a.title}</span>
+                                                ${picked === 'a' ? '<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-cranberry-500 text-white">Voted!</span>' : ''}
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">${item.a.desc}</p>
+                                        </button>
+
+                                        <button onclick="pickHotTake('${item.id}', 'b')" class="text-left p-4 rounded-xl border-2 transition-all ${
+                                            picked === 'b'
+                                                ? 'border-cranberry-500 bg-cranberry-500/10 shadow-xs'
+                                                : 'border-parchment-200 bg-white hover:border-pine-700'
+                                        }">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-bold text-pine-900 text-base">${item.b.title}</span>
+                                                ${picked === 'b' ? '<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-full bg-cranberry-500 text-white">Voted!</span>' : ''}
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-slate-600 mt-1">${item.b.desc}</p>
+                                        </button>
+                                    </div>
+                                    ${picked ? `
+                                        <div class="mt-3 pt-3 border-t border-parchment-200 flex items-center gap-2 text-sm text-pine-900">
+                                            <i data-lucide="message-square" class="w-4 h-4 text-cranberry-500 shrink-0"></i>
+                                            <span><strong>Table Talk:</strong> ${item.prompt}</span>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function pickHotTake(id, side) {
+            state.hotTakes[id] = side;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 2: INTRO / MYSTERY CHRISTMAS TRADITIONS ---
+        function renderStage2() {
+            const pollOpts = [
+                { id: '0', label: "Only Japan (KFC Dinner)" },
+                { id: '1', label: "Only Venezuela (Roller-Skating)" },
+                { id: '2', label: "Only Ukraine (Spiderwebs)" },
+                { id: 'all', label: "Plot Twist: ALL THREE are 100% real!" }
+            ];
+
+            return `
+                <div class="space-y-6">
+                    <!-- Prediction Poll -->
+                    <div class="bg-pine-900 text-parchment-50 rounded-3xl p-6 shadow-md border border-pine-700">
+                        <span class="font-mono text-xs uppercase tracking-wider text-champagne-400 font-bold">Quick Poll Before You Open</span>
+                        <h3 class="font-serif text-xl font-bold mt-1 mb-3">Which of these weird Christmas traditions do you think is 100% REAL?</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${pollOpts.map(opt => {
+                                const selected = state.traditionPoll === opt.id;
+                                return `
+                                    <button onclick="voteTraditionPoll('${opt.id}')" class="text-left px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+                                        selected
+                                            ? 'bg-champagne-400 text-pine-950 border-champagne-300 font-bold'
+                                            : 'bg-pine-800 text-parchment-100 border-pine-700 hover:border-champagne-400/60'
+                                    }">
+                                        ${opt.label}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        ${state.traditionPoll ? `
+                            <div class="mt-4 p-3 rounded-xl bg-pine-800 border border-champagne-400/40 text-xs sm:text-sm text-champagne-300">
+                                🎉 <strong>Spoiler:</strong> Everyone who guessed <em>"ALL THREE"</em> is right! Tap each mystery gift box below to unwrap the story.
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- 3 Flipping Mystery Gift Boxes -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${MYSTERY_TRADITIONS.map((item, idx) => {
+                            const flipped = !!state.flippedGifts[idx];
+                            return `
+                                <div class="perspective-1000 h-80 cursor-pointer group" onclick="toggleGiftBox(${idx})">
+                                    <div class="relative w-full h-full transform-style-3d ${flipped ? 'rotate-y-180' : ''}">
+                                        
+                                        <!-- FRONT: WRAPPED GIFT BOX -->
+                                        <div class="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-cranberry-500 to-cranberry-600 text-white shadow-lg border-2 border-champagne-400/60 flex flex-col justify-between overflow-hidden">
+                                            <!-- Decorative Gold Ribbon -->
+                                            <div class="bg-pine-900/30 px-5 py-3 flex items-center justify-between border-b border-champagne-400/30">
+                                                <span class="font-mono text-xs font-bold uppercase tracking-widest text-champagne-300">Mystery Box #${idx + 1}</span>
+                                                <span class="text-sm font-bold">${item.country}</span>
+                                            </div>
+
+                                            <div class="p-6 text-center flex-1 flex flex-col justify-center">
+                                                <div class="text-4xl mb-3">🎁</div>
+                                                <h4 class="font-serif text-xl font-bold mb-2">${item.title}</h4>
+                                                <p class="text-xs sm:text-sm text-parchment-100/90 leading-relaxed">${item.teaser}</p>
+                                            </div>
+
+                                            <div class="bg-pine-950/30 px-4 py-3 text-center">
+                                                <span class="font-mono text-xs font-bold text-champagne-300 flex items-center justify-center gap-1.5 group-hover:scale-105 transition">
+                                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tap to Unwrap Fact
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <!-- BACK: UNWRAPPED FACT -->
+                                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-white text-pine-900 shadow-lg border-2 border-pine-800 flex flex-col justify-between overflow-hidden">
+                                            <div class="bg-pine-900 text-champagne-300 px-5 py-3 flex items-center justify-between">
+                                                <span class="font-mono text-xs font-bold uppercase">Unwrapped!</span>
+                                                <span class="text-sm font-bold text-white">${item.country}</span>
+                                            </div>
+
+                                            <div class="p-5 flex-1 flex flex-col justify-center">
+                                                <h4 class="font-serif text-lg font-bold text-cranberry-600 mb-2">${item.title}</h4>
+                                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.detail}</p>
+                                            </div>
+
+                                            <div class="bg-parchment-100 px-4 py-2.5 text-center text-xs font-semibold text-pine-900 border-t border-parchment-200">
+                                                💬 Would anyone in your family try this?
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function voteTraditionPoll(id) {
+            state.traditionPoll = id;
+            renderCurrentStage();
+        }
+        function toggleGiftBox(idx) {
+            state.flippedGifts[idx] = !state.flippedGifts[idx];
+            renderCurrentStage();
+        }
+
+        // --- STAGE 3: VOCABULARY ---
+        function renderStage3() {
+            const subTabs = [
+                { id: 'cards', label: 'Flashcards (8)', icon: 'layers' },
+                { id: 'controlled', label: '3a. Controlled Quiz', icon: 'check-square' },
+                { id: 'semi', label: '3b. Group Chat Crisis', icon: 'message-circle' },
+                { id: 'freer', label: '3c. Holiday Vibe Card', icon: 'sparkles' }
+            ];
+
+            let panel = '';
+
+            if (state.vocabTab === 'cards') {
+                panel = `
+                    <p class="text-sm text-slate-600 mb-5">
+                        Tap any card to flip between the <strong>word + pronunciation</strong> and its <strong>meaning + teen example</strong>.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${VOCAB_ITEMS.map((v, idx) => {
+                            const flipped = !!state.flippedVocab[idx];
+                            return `
+                                <div onclick="state.flippedVocab[${idx}] = !state.flippedVocab[${idx}]; renderCurrentStage();"
+                                    class="cursor-pointer rounded-2xl p-5 min-h-[195px] flex flex-col justify-between transition-all border-2 shadow-xs ${
+                                        flipped
+                                            ? 'bg-pine-900 text-parchment-50 border-champagne-400'
+                                            : 'bg-parchment-50 hover:bg-white text-pine-900 border-parchment-200 hover:border-cranberry-400'
+                                    }">
+                                    ${!flipped ? `
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-3xl">${v.emoji}</span>
+                                            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-parchment-200 text-pine-900">Flip</span>
+                                        </div>
+                                        <div class="my-3">
+                                            <h3 class="font-serif text-xl font-bold">${v.word}</h3>
+                                            <p class="font-mono text-xs text-slate-500 mt-1">${v.phonetic}</p>
+                                        </div>
+                                        <span class="text-xs font-bold text-cranberry-600">Tap for meaning →</span>
+                                    ` : `
+                                        <div>
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="font-bold text-champagne-400 text-sm">${v.word}</span>
+                                                <span>${v.emoji}</span>
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-parchment-100 leading-snug">${v.def}</p>
+                                        </div>
+                                        <p class="text-xs italic text-champagne-300 mt-3 pt-2 border-t border-pine-700">"${v.example}"</p>
+                                    `}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else if (state.vocabTab === 'controlled') {
+                const score = VOCAB_CONTROLLED.reduce((acc, item, i) => acc + (state.vocabControlledAns[i] === item.ans ? 1 : 0), 0);
+                panel = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <p class="text-sm text-slate-600"><strong>3a. Controlled Practice:</strong> Select the best word to complete each sentence.</p>
+                        ${state.vocabControlledChecked ? `<span class="font-mono text-xs font-bold px-3 py-1 rounded-full bg-pine-900 text-champagne-300">Score: ${score} / ${VOCAB_CONTROLLED.length}</span>` : ''}
+                    </div>
+                    <div class="space-y-3.5">
+                        ${VOCAB_CONTROLLED.map((item, qIdx) => {
+                            const chosen = state.vocabControlledAns[qIdx];
+                            return `
+                                <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200">
+                                    <p class="font-medium text-pine-900 text-sm sm:text-base mb-3">${qIdx + 1}. ${item.q}</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${item.opts.map(opt => {
+                                            let cls = 'bg-white border-parchment-300 text-slate-700 hover:border-pine-700';
+                                            if (state.vocabControlledChecked) {
+                                                if (opt === item.ans) cls = 'bg-emerald-600 border-emerald-600 text-white font-bold';
+                                                else if (chosen === opt) cls = 'bg-cranberry-500 border-cranberry-500 text-white';
+                                            } else if (chosen === opt) {
+                                                cls = 'bg-pine-900 border-pine-900 text-champagne-300 font-semibold';
+                                            }
+                                            return `<button onclick="selectVocabCtrl(${qIdx}, '${opt}')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm border transition ${cls}">${opt}</button>`;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="mt-5 flex gap-3">
+                        <button onclick="checkVocabCtrl()" class="px-5 py-2.5 rounded-xl bg-cranberry-500 hover:bg-cranberry-600 text-white font-semibold text-sm transition">Check Answers</button>
+                        <button onclick="state.vocabControlledAns={}; state.vocabControlledChecked=false; renderCurrentStage();" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-pine-900 font-semibold text-sm">Reset</button>
+                    </div>
+                `;
+            } else if (state.vocabTab === 'semi') {
+                const wordBank = ["festive spirit", "Secret Santa", "wishlist", "last-minute", "wrapping paper", "awkward"];
+                const chatMessages = [
+                    { sender: "Zoe 🎄", side: "left", pre: "Guys! Our class party is tomorrow! Who's already in the ", post: "?", ans: "festive spirit" },
+                    { sender: "You 😎", side: "right", pre: "Me!! Btw, did everyone pick a name for ", post: " yet?", ans: "Secret Santa" },
+                    { sender: "Noah 🎧", side: "left", pre: "Yeah, I got Maya, and she has 15 things on her ", post: " lol.", ans: "wishlist" },
+                    { sender: "Maya ✨", side: "left", pre: "Haha guilty! Wait—I'm at the mall doing ", post: " shopping right now!", ans: "last-minute" },
+                    { sender: "You 😎", side: "right", pre: "Grab some extra ", post: " for me! I forgot to wrap my gift.", ans: "wrapping paper" },
+                    { sender: "Zoe 🎄", side: "left", pre: "Hurry up! It'll be super ", post: " if someone shows up empty-handed!", ans: "awkward" }
+                ];
+
+                panel = `
+                    <p class="text-sm text-slate-600 mb-4">
+                        <strong>3b. Group Chat Crisis (Semi-Controlled):</strong> Complete the teen Discord/WhatsApp chat using the 6 words from the dropdowns!
+                    </p>
+                    <div class="rounded-3xl bg-pine-950 p-4 sm:p-6 space-y-3 border border-pine-800">
+                        ${chatMessages.map((msg, idx) => {
+                            const val = state.groupChatAns[idx];
+                            const isOk = val === msg.ans;
+                            return `
+                                <div class="flex flex-col ${msg.side === 'right' ? 'items-end' : 'items-start'}">
+                                    <span class="font-mono text-[11px] text-champagne-400 mb-1 px-1">${msg.sender}</span>
+                                    <div class="max-w-lg rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${
+                                        msg.side === 'right'
+                                            ? 'bg-cranberry-600 text-white rounded-br-xs'
+                                            : 'bg-pine-800 text-parchment-50 rounded-bl-xs'
+                                    }">
+                                        <span>${msg.pre}</span>
+                                        <select onchange="state.groupChatAns[${idx}] = this.value; renderCurrentStage();"
+                                            class="mx-1 px-2 py-1 rounded-lg font-semibold text-xs text-pine-950 focus:outline-none ${
+                                                state.groupChatChecked
+                                                    ? (isOk ? 'bg-emerald-300 ring-2 ring-emerald-500' : 'bg-rose-300 ring-2 ring-rose-500')
+                                                    : 'bg-champagne-300'
+                                            }">
+                                            <option value="">-- choose --</option>
+                                            ${wordBank.map(w => `<option value="${w}" ${val === w ? 'selected' : ''}>${w}</option>`).join('')}
+                                        </select>
+                                        <span>${msg.post}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="mt-5 flex gap-3">
+                        <button onclick="state.groupChatChecked=true; showToast('Group chat checked!', '💬'); renderCurrentStage();" class="px-5 py-2.5 rounded-xl bg-cranberry-500 text-white font-semibold text-sm">Check Group Chat</button>
+                        <button onclick="state.groupChatAns=['','','','','','']; state.groupChatChecked=false; renderCurrentStage();" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-pine-900 font-semibold text-sm">Reset</button>
+                    </div>
+                `;
+            } else if (state.vocabTab === 'freer') {
+                const lowerText = state.vibeCardText.toLowerCase();
+                const detectedWords = VOCAB_ITEMS.filter(v => lowerText.includes(v.word.toLowerCase()));
+
+                panel = `
+                    <div class="rounded-2xl bg-pine-900 text-parchment-50 p-6 border border-pine-700">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-xl font-bold text-champagne-400">3c. Create Your Holiday Vibe Card</h3>
+                            <span class="font-mono text-xs px-3 py-1 rounded-full ${detectedWords.length >= 3 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400' : 'bg-pine-800 text-parchment-200'}">
+                                Target Words Used: ${detectedWords.length} / 3+
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-parchment-200 mb-4">
+                            Write <strong>3 sentences</strong> about your ideal winter break. Use <strong>at least 3 new words</strong> below—they will light up automatically as you type!
+                        </p>
+
+                        <!-- Live Word Tracker Pills -->
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            ${VOCAB_ITEMS.map(v => {
+                                const used = lowerText.includes(v.word.toLowerCase());
+                                return `
+                                    <span class="font-mono text-xs px-2.5 py-1 rounded-full border transition-all ${
+                                        used
+                                            ? 'bg-champagne-400 text-pine-950 border-champagne-300 font-bold scale-105'
+                                            : 'bg-pine-800 text-parchment-200 border-pine-700'
+                                    }">
+                                        ${used ? '✓ ' : ''}${v.word}
+                                    </span>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <textarea rows="4" oninput="updateVibeCard(this.value)"
+                            placeholder="My ideal winter break is super cozy! First, I'm going to put headphones on my wishlist and..."
+                            class="w-full p-4 rounded-xl bg-pine-950 border border-pine-700 text-parchment-50 placeholder-parchment-300/40 text-sm focus:outline-none focus:border-champagne-400">${state.vibeCardText}</textarea>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                    <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-parchment-200">
+                        ${subTabs.map(t => `
+                            <button onclick="state.vocabTab='${t.id}'; renderCurrentStage();" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                                state.vocabTab === t.id
+                                    ? 'bg-pine-900 text-champagne-300 shadow-xs'
+                                    : 'bg-parchment-100 text-pine-900 hover:bg-parchment-200'
+                            }">
+                                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                                <span>${t.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    ${panel}
+                </div>
+            `;
+        }
+
+        function selectVocabCtrl(qIdx, opt) {
+            if (state.vocabControlledChecked) return;
+            state.vocabControlledAns[qIdx] = opt;
+            renderCurrentStage();
+        }
+        function checkVocabCtrl() {
+            state.vocabControlledChecked = true;
+            const score = VOCAB_CONTROLLED.reduce((acc, item, i) => acc + (state.vocabControlledAns[i] === item.ans ? 1 : 0), 0);
+            showToast(`Quiz checked! You got ${score}/${VOCAB_CONTROLLED.length}.`, score >= 5 ? "🌟" : "👏");
+            renderCurrentStage();
+        }
+        function updateVibeCard(val) {
+            state.vibeCardText = val;
+            renderCurrentStage();
+            const ta = document.querySelector('textarea');
+            if (ta) { ta.focus(); ta.setSelectionRange(val.length, val.length); }
+        }
+
+        // --- STAGE 4: PRE-READING ---
+        function renderStage4() {
+            const clues = [
+                { emoji: "🍫🔥", title: "Clue #1: A Melted Chocolate Box", desc: "Left near a radiator for 3 hours..." },
+                { emoji: "🏷️❓", title: "Clue #2: A Missing Name Tag", desc: "Nobody knows who bought the mystery gift..." },
+                { emoji: "🛍️🏃‍♂️", title: "Clue #3: Crowded Mall on Dec 24", desc: "15 minutes before the school bus leaves!" }
+            ];
+
+            const predOptions = [
+                "Leo forgets to buy his Secret Santa gift until the very last minute.",
+                "Someone accidentally gives the teacher a weird gag gift.",
+                "Everything goes wrong at first, but ends with a funny surprise."
+            ];
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                    <div class="rounded-2xl bg-pine-900 text-parchment-50 p-6 mb-6">
+                        <span class="font-mono text-xs uppercase tracking-widest text-champagne-400 font-bold">Story Teaser • Teen Comedy</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">"The Secret Santa Disaster"</h3>
+                        <p class="text-xs sm:text-sm text-parchment-200 mt-1">Narrated by Leo, 14 • Look at the 3 clues below before reading:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+                            ${clues.map(c => `
+                                <div class="p-4 rounded-2xl bg-pine-800 border border-pine-700 text-center">
+                                    <div class="text-3xl mb-2">${c.emoji}</div>
+                                    <h4 class="font-bold text-champagne-300 text-sm">${c.title}</h4>
+                                    <p class="text-xs text-parchment-200 mt-1">${c.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-pine-900 text-base mb-3">🔮 What do you predict happens in Leo's story? (Tick all you think will happen)</h4>
+                    <div class="space-y-2.5">
+                        ${predOptions.map((p, idx) => `
+                            <label class="flex items-center gap-3 p-4 rounded-2xl bg-parchment-50 border border-parchment-200 cursor-pointer hover:bg-parchment-100 transition">
+                                <input type="checkbox" ${state.predictions[idx] ? 'checked' : ''} onchange="state.predictions[${idx}] = this.checked; renderCurrentStage();"
+                                    class="w-4 h-4 accent-cranberry-500 rounded" />
+                                <span class="text-sm sm:text-base text-pine-900 font-medium">${p}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- STAGE 5: READING ---
+        function renderStage5() {
+            const hlMode = state.highlightPronounsInReading;
+
+            const vocabBtn = (word, lookupKey) => `
+                <button onclick="openWordModal('${lookupKey}')"
+                    class="inline font-bold text-cranberry-600 underline decoration-cranberry-400 decoration-2 underline-offset-2 hover:bg-cranberry-500/10 px-1 rounded transition cursor-pointer"
+                    title="Tap for glossary definition">${word}</button>
+            `;
+
+            const pronounSpan = (word) => `
+                <span class="${hlMode ? 'bg-champagne-300/80 text-pine-950 font-bold px-1.5 py-0.5 rounded-md ring-1 ring-champagne-500 transition-all' : 'font-semibold text-pine-900'}">${word}</span>
+            `;
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                    <!-- Story Top Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-parchment-200">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-pine-900">The Secret Santa Disaster</h3>
+                            <p class="text-xs text-slate-500">Tap <span class="text-cranberry-600 font-bold underline">cranberry words</span> for meanings.</p>
+                        </div>
+
+                        <button onclick="state.highlightPronounsInReading = !state.highlightPronounsInReading; renderCurrentStage();"
+                            class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition ${
+                                hlMode
+                                    ? 'bg-champagne-400 text-pine-950 border-champagne-500 shadow-xs'
+                                    : 'bg-parchment-100 text-pine-900 border-parchment-300 hover:bg-parchment-200'
+                            }">
+                            <i data-lucide="highlighter" class="w-4 h-4"></i>
+                            <span>Highlight Indefinite Pronouns: ${hlMode ? 'ON' : 'OFF'}</span>
+                        </button>
+                    </div>
+
+                    <!-- ~220-word Engaging Teen Story -->
+                    <article class="space-y-4 text-slate-800 text-base sm:text-[17px] leading-relaxed">
+                        <p>
+                            Every December, our eighth-grade class plays ${vocabBtn('Secret Santa', 'Secret Santa')}. Usually, ${pronounSpan('everyone')} gets into the ${vocabBtn('festive spirit', 'festive spirit')} early, except me. This year, I completely forgot about it until December 24! I sprinted to the mall for a ${vocabBtn('last-minute', 'last-minute')} gift, but ${pronounSpan('everywhere')} I looked, the shelves were empty. There was literally ${pronounSpan('nothing')} left on my classmate Liam's ${vocabBtn('wishlist', 'wishlist')}.
+                        </p>
+                        <p>
+                            In total panic, I grabbed a giant box of gourmet truffles and some shiny gold ${vocabBtn('wrapping paper', 'wrapping paper')}. On the bus ride to school, I sat next to the heater. Big mistake. When I arrived, my bag felt suspiciously warm, and ${pronounSpan('something')} sticky was leaking onto my sneakers.
+                        </p>
+                        <p>
+                            During homeroom, ${pronounSpan('everyone')} gathered around the tree. When it was my turn, I opened a ${vocabBtn('cozy', 'cozy')} pair of limited-edition gaming socks—and there was no name tag! ${pronounSpan('Nobody')} admitted who bought them. Then Liam opened my melted chocolate box. It was super ${vocabBtn('awkward', 'awkward')} for three seconds until he laughed and said, "Awesome! Free chocolate fondue!"
+                        </p>
+                        <p>
+                            Even though ${pronounSpan('everything')} went wrong, ${pronounSpan('no one')} cared—and melting snacks accidentally became our funniest class ${vocabBtn('tradition', 'tradition')}!
+                        </p>
+                    </article>
+                </div>
+            `;
+        }
+
+        function openWordModal(wordName) {
+            const found = VOCAB_ITEMS.find(v => v.word.toLowerCase() === wordName.toLowerCase());
+            if (!found) return;
+            document.getElementById('modalEmoji').textContent = found.emoji;
+            document.getElementById('modalWord').textContent = found.word;
+            document.getElementById('modalPhonetic').textContent = found.phonetic;
+            document.getElementById('modalDef').textContent = found.def;
+            document.getElementById('modalExample').textContent = `"${found.example}"`;
+            const modal = document.getElementById('wordModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWordModal() {
+            const modal = document.getElementById('wordModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- STAGE 6: POST-READING ---
+        function renderStage6() {
+            const questions = [
+                { q: "Leo bought his Secret Santa gift two weeks before Christmas.", ans: "False", exp: "He forgot until December 24 and did last-minute shopping." },
+                { q: "The chocolates melted because Leo sat near a heater on the bus.", ans: "True", exp: "Yes! The heater melted the truffles onto his sneakers." },
+                { q: "Leo's gaming socks cost twenty dollars.", ans: "Doesn't Say", exp: "The story mentions the socks were limited-edition, not their price." },
+                { q: "Everyone immediately knew who gave Leo the gaming socks.", ans: "False", exp: "There was no name tag, and nobody admitted who bought them." },
+                { q: "Liam reacted positively to the melted chocolate.", ans: "True", exp: "He laughed and joked that it was 'free chocolate fondue'." }
+            ];
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                        <h3 class="font-serif text-xl font-bold text-pine-900 mb-1">Part A: Fact Check (True / False / Doesn't Say)</h3>
+                        <p class="text-sm text-slate-600 mb-5">Test your comprehension of Leo's Secret Santa story.</p>
+
+                        <div class="space-y-3">
+                            ${questions.map((item, idx) => {
+                                const chosen = state.postReadingAns[idx];
+                                return `
+                                    <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200">
+                                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                                            <span class="text-sm sm:text-base font-medium text-pine-900">${idx + 1}. ${item.q}</span>
+                                            <div class="flex items-center gap-2 shrink-0">
+                                                ${["True", "False", "Doesn't Say"].map(opt => {
+                                                    let cls = 'bg-white border-parchment-300 text-slate-700 hover:border-pine-700';
+                                                    if (state.postReadingChecked) {
+                                                        if (opt === item.ans) cls = 'bg-emerald-600 border-emerald-600 text-white font-bold';
+                                                        else if (chosen === opt) cls = 'bg-cranberry-500 border-cranberry-500 text-white';
+                                                    } else if (chosen === opt) {
+                                                        cls = 'bg-pine-900 border-pine-900 text-champagne-300 font-semibold';
+                                                    }
+                                                    return `<button onclick="setPostRead(${idx}, '${opt.replace("'", "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs border transition ${cls}">${opt}</button>`;
+                                                }).join('')}
+                                            </div>
+                                        </div>
+                                        ${state.postReadingChecked ? `<p class="text-xs text-slate-600 mt-2 pt-2 border-t border-parchment-200">💡 ${item.exp}</p>` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="mt-5 flex gap-3">
+                            <button onclick="state.postReadingChecked=true; showToast('Fact check complete!', '✅'); renderCurrentStage();" class="px-5 py-2.5 rounded-xl bg-cranberry-500 text-white font-semibold text-sm">Check Answers</button>
+                            <button onclick="state.postReadingAns={}; state.postReadingChecked=false; renderCurrentStage();" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-pine-900 font-semibold text-sm">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Teen Table Talk -->
+                    <div class="rounded-3xl bg-pine-900 text-parchment-50 p-6 sm:p-8 shadow-md border border-pine-700">
+                        <span class="font-mono text-xs uppercase tracking-widest text-champagne-400 font-bold">Discussion Cards</span>
+                        <h3 class="font-serif text-xl font-bold mt-1 mb-4">💬 Teen Table Talk</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <div class="p-4 rounded-2xl bg-pine-800 border border-pine-700">
+                                <span class="text-champagne-400 font-bold block mb-1">01. Awkward Gifts</span>
+                                Have you ever received an <em>awkward</em> or hilarious gift? How did you react?
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pine-800 border border-pine-700">
+                                <span class="text-champagne-400 font-bold block mb-1">02. Last-Minute Panic</span>
+                                Are you an early planner or a <em>last-minute</em> shopper like Leo?
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pine-800 border border-pine-700">
+                                <span class="text-champagne-400 font-bold block mb-1">03. Mystery Giver</span>
+                                Who do you think secretly bought Leo the gaming socks? Why?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setPostRead(idx, val) {
+            if (state.postReadingChecked) return;
+            state.postReadingAns[idx] = val;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 7: GRAMMAR LAB (INDEFINITE PRONOUNS) ---
+        function renderStage7() {
+            const subTabs = [
+                { id: 'matrix', label: 'Matrix & Golden Rules', icon: 'grid' },
+                { id: 'controlled', label: '7a. Controlled Choice', icon: 'check-circle' },
+                { id: 'semi', label: '7b. Fix the Teen Texts', icon: 'smartphone' },
+                { id: 'freer', label: '7c. Holiday Mystery Generator', icon: 'sparkles' }
+            ];
+
+            let panel = '';
+
+            if (state.grammarTab === 'matrix') {
+                const rows = [
+                    { prefix: "EVERY- (All)", people: "everyone / everybody", things: "everything", places: "everywhere", note: "Used in +, -, and ? sentences." },
+                    { prefix: "SOME- (An unspecified one)", people: "someone / somebody", things: "something", places: "somewhere", note: "Used in affirmative (+) sentences & polite offers/requests." },
+                    { prefix: "ANY- (It doesn't matter which)", people: "anyone / anybody", things: "anything", places: "anywhere", note: "Used in negative (-) sentences and questions (?)." },
+                    { prefix: "NO- (Zero / None)", people: "no one / nobody", things: "nothing", places: "nowhere", note: "Used with an AFFIRMATIVE verb (never double negatives!)." }
+                ];
+
+                panel = `
+                    <div class="space-y-6">
+                        <!-- Interactive 3x4 Matrix -->
+                        <div class="overflow-x-auto rounded-2xl border border-parchment-300">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-pine-900 text-champagne-300 font-mono uppercase text-xs">
+                                        <th class="p-3.5">Prefix</th>
+                                        <th class="p-3.5">👤 People (-one / -body)</th>
+                                        <th class="p-3.5">🎁 Things (-thing)</th>
+                                        <th class="p-3.5">📍 Places (-where)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-parchment-200">
+                                    ${rows.map((r, idx) => `
+                                        <tr onclick="state.selectedMatrixCell=${idx}; renderCurrentStage();" class="cursor-pointer transition ${state.selectedMatrixCell === idx ? 'bg-champagne-300/30' : 'bg-white hover:bg-parchment-50'}">
+                                            <td class="p-3.5 font-bold text-cranberry-600">${r.prefix}</td>
+                                            <td class="p-3.5 font-semibold text-pine-900">${r.people}</td>
+                                            <td class="p-3.5 font-semibold text-pine-900">${r.things}</td>
+                                            <td class="p-3.5 font-semibold text-pine-900">${r.places}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            💡 <strong>Tip:</strong> <em>-one</em> and <em>-body</em> have the exact same meaning (<em>someone = somebody</em>), though <em>-one</em> is slightly more common in writing. Note that <strong>no one</strong> is always written as two words!
+                        </p>
+
+                        <!-- Teen Golden Rules Box -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-amber-50 border-2 border-champagne-400">
+                                <span class="font-mono text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-cranberry-500 text-white">#1 Teen Mistake Alert</span>
+                                <h4 class="font-serif text-lg font-bold text-pine-900 mt-2">Golden Rule 1: Always Use a SINGULAR Verb!</h4>
+                                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                    Even though <em>everyone</em> feels like a group, grammatically it is <strong>singular</strong> (like <em>he/she/it</em>).
+                                </p>
+                                <div class="mt-3 p-3 rounded-xl bg-white text-xs sm:text-sm space-y-1 font-mono">
+                                    <div class="text-emerald-700 font-bold">✓ Everyone IS excited for winter break!</div>
+                                    <div class="text-rose-600 line-through">✗ Everyone ARE excited for winter break.</div>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-pine-700/30">
+                                <span class="font-mono text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-pine-900 text-champagne-300">No Double Negatives</span>
+                                <h4 class="font-serif text-lg font-bold text-pine-900 mt-2">Golden Rule 2: Any- vs. No-</h4>
+                                <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                                    In English, two negatives cancel out! Use <strong>no-</strong> with a positive verb, OR <strong>any-</strong> with a negative verb.
+                                </p>
+                                <div class="mt-3 p-3 rounded-xl bg-white text-xs sm:text-sm space-y-1 font-mono">
+                                    <div class="text-emerald-700 font-bold">✓ I bought NOTHING. / I didn't buy ANYTHING.</div>
+                                    <div class="text-rose-600 line-through">✗ I didn't buy nothing.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.grammarTab === 'controlled') {
+                panel = `
+                    <p class="text-sm text-slate-600 mb-4"><strong>7a. Controlled Practice:</strong> Choose the correct indefinite pronoun for each sentence.</p>
+                    <div class="space-y-3.5">
+                        ${GRAMMAR_CONTROLLED.map((item, idx) => {
+                            const chosen = state.grammarControlledAns[idx];
+                            return `
+                                <div class="p-4 rounded-2xl bg-parchment-50 border border-parchment-200">
+                                    <p class="font-medium text-pine-900 text-sm sm:text-base mb-2.5">${item.q}</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${item.opts.map(opt => {
+                                            let cls = 'bg-white border-parchment-300 text-slate-700 hover:border-pine-700';
+                                            if (state.grammarControlledChecked) {
+                                                if (opt === item.ans) cls = 'bg-emerald-600 border-emerald-600 text-white font-bold';
+                                                else if (chosen === opt) cls = 'bg-cranberry-500 border-cranberry-500 text-white';
+                                            } else if (chosen === opt) {
+                                                cls = 'bg-pine-900 border-pine-900 text-champagne-300 font-semibold';
+                                            }
+                                            return `<button onclick="setGramCtrl(${idx}, '${opt}')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm border transition ${cls}">${opt}</button>`;
+                                        }).join('')}
+                                    </div>
+                                    ${state.grammarControlledChecked ? `<p class="text-xs text-pine-800 mt-2.5 pt-2 border-t border-parchment-200">📘 <strong>Rule:</strong> ${item.rule}</p>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="mt-5 flex gap-3">
+                        <button onclick="state.grammarControlledChecked=true; showToast('Grammar quiz checked!', '🧠'); renderCurrentStage();" class="px-5 py-2.5 rounded-xl bg-cranberry-500 text-white font-semibold text-sm">Check Answers</button>
+                        <button onclick="state.grammarControlledAns={}; state.grammarControlledChecked=false; renderCurrentStage();" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-pine-900 font-semibold text-sm">Reset</button>
+                    </div>
+                `;
+            } else if (state.grammarTab === 'semi') {
+                panel = `
+                    <p class="text-sm text-slate-600 mb-4">
+                        <strong>7b. Fix the Teen Texts (Semi-Controlled):</strong> Each teen text below has a classic indefinite pronoun mistake. Tap the <strong>corrected message</strong>!
+                    </p>
+                    <div class="space-y-4">
+                        ${TEXT_ERRORS.map((item, idx) => {
+                            const chosen = state.textFixAns[idx];
+                            return `
+                                <div class="p-4 sm:p-5 rounded-2xl bg-parchment-50 border border-parchment-200">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-pine-900 text-champagne-300">${item.sender}</span>
+                                        <span class="text-xs font-semibold text-cranberry-600">Original Text (Contains Error):</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-900 font-medium mb-3">
+                                        "${item.bad}"
+                                    </div>
+                                    <div class="space-y-2">
+                                        ${item.options.map((opt, oIdx) => {
+                                            let cls = 'bg-white border-parchment-300 text-slate-800 hover:border-pine-700';
+                                            if (state.textFixChecked) {
+                                                if (oIdx === item.ans) cls = 'bg-emerald-600 border-emerald-600 text-white font-semibold';
+                                                else if (chosen === oIdx) cls = 'bg-cranberry-500 border-cranberry-500 text-white';
+                                            } else if (chosen === oIdx) {
+                                                cls = 'bg-pine-900 border-pine-900 text-champagne-300 font-semibold';
+                                            }
+                                            return `<button onclick="if(!state.textFixChecked){state.textFixAns[${idx}]=${oIdx}; renderCurrentStage();}" class="w-full text-left px-4 py-2.5 rounded-xl text-xs sm:text-sm border transition ${cls}">${opt}</button>`;
+                                        }).join('')}
+                                    </div>
+                                    ${state.textFixChecked ? `<p class="text-xs text-pine-800 mt-2.5">💡 ${item.why}</p>` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="mt-5 flex gap-3">
+                        <button onclick="state.textFixChecked=true; showToast('Texts checked!', '📱'); renderCurrentStage();" class="px-5 py-2.5 rounded-xl bg-cranberry-500 text-white font-semibold text-sm">Check Corrections</button>
+                        <button onclick="state.textFixAns={}; state.textFixChecked=false; renderCurrentStage();" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-pine-900 font-semibold text-sm">Reset</button>
+                    </div>
+                `;
+            } else if (state.grammarTab === 'freer') {
+                const lower = state.mysteryText.toLowerCase();
+                const foundPronouns = ALL_INDEFINITE_PRONOUNS.filter(p => new RegExp(`\\b${p}\\b`, 'i').test(lower));
+
+                panel = `
+                    <div class="rounded-2xl bg-pine-900 text-parchment-50 p-6 border border-pine-700">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-xl font-bold text-champagne-400">7c. Holiday Mystery Generator</h3>
+                            <span class="font-mono text-xs px-3 py-1 rounded-full ${foundPronouns.length >= 4 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400' : 'bg-pine-800 text-parchment-200'}">
+                                Indefinite Pronouns Detected: ${foundPronouns.length} / 4+
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-parchment-200 mb-4">
+                            Write 3–4 clues about a <strong>mystery holiday guest, secret gift, and hiding spot</strong> without naming them! Use <strong>at least 4 indefinite pronouns</strong>—they will light up live below!
+                        </p>
+
+                        <!-- Live Detected Badges -->
+                        <div class="min-h-[34px] flex flex-wrap gap-1.5 mb-4 p-2.5 rounded-xl bg-pine-950/70 border border-pine-800">
+                            ${foundPronouns.length > 0
+                                ? foundPronouns.map(p => `<span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-champagne-400 text-pine-950">✓ ${p}</span>`).join('')
+                                : `<span class="font-mono text-xs text-parchment-300/60">Start typing pronouns like "someone", "something", "nowhere", "everyone"...</span>`
+                            }
+                        </div>
+
+                        <textarea rows="4" oninput="updateMysteryText(this.value)"
+                            placeholder="Clue 1: Someone famous is coming to our party, and everyone knows their songs! Clue 2: They hid something shiny somewhere cold..."
+                            class="w-full p-4 rounded-xl bg-pine-950 border border-pine-700 text-parchment-50 placeholder-parchment-300/40 text-sm focus:outline-none focus:border-champagne-400">${state.mysteryText}</textarea>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                    <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-parchment-200">
+                        ${subTabs.map(t => `
+                            <button onclick="state.grammarTab='${t.id}'; renderCurrentStage();" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                                state.grammarTab === t.id
+                                    ? 'bg-pine-900 text-champagne-300 shadow-xs'
+                                    : 'bg-parchment-100 text-pine-900 hover:bg-parchment-200'
+                            }">
+                                <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                                <span>${t.label}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    ${panel}
+                </div>
+            `;
+        }
+
+        function setGramCtrl(idx, val) {
+            if (state.grammarControlledChecked) return;
+            state.grammarControlledAns[idx] = val;
+            renderCurrentStage();
+        }
+        function updateMysteryText(val) {
+            state.mysteryText = val;
+            renderCurrentStage();
+            const ta = document.querySelector('textarea');
+            if (ta) { ta.focus(); ta.setSelectionRange(val.length, val.length); }
+        }
+
+        // --- STAGE 8: SPEAKING ---
+        function renderStage8() {
+            const scenarios = [
+                {
+                    tag: "Scenario 1 • Zero-Budget Hangout",
+                    title: "The Ultimate $0 Winter Hangout",
+                    prompt: "You and your friends have $0, nowhere expensive to go, and one afternoon. Plan an unforgettable winter hangout! Explain what everyone is going to bring and why nobody will be bored."
+                },
+                {
+                    tag: "Scenario 2 • Family Dinner Chaos",
+                    title: "Surviving a Chaotic Holiday Dinner",
+                    prompt: "Describe a funny or chaotic family holiday gathering (real or imagined!). Talk about someone who cooked something crazy, an awkward moment, and how everything turned out."
+                },
+                {
+                    tag: "Scenario 3 • New School Tradition",
+                    title: "Pitch a Brand-New Teen Tradition",
+                    prompt: "The principal asked you to invent a new December tradition for your school so everyone feels the festive spirit. Pitch your idea and make sure no one feels left out!"
+                },
+                {
+                    tag: "Scenario 4 • Mystery Holiday Island",
+                    title: "Stranded Somewhere Snowy!",
+                    prompt: "Imagine your class gets snowed in at a cozy mountain cabin with no Wi-Fi! Describe what everyone does, what you find to eat, and why nobody wants to leave."
+                }
+            ];
+
+            const active = scenarios[state.speakingIdx];
+            const mins = Math.floor(state.timerRemaining / 60);
+            const secs = state.timerRemaining % 60;
+            const formattedTime = `${mins}:${secs < 10 ? '0' + secs : secs}`;
+
+            const checklistTargets = [
+                "Used 'everyone / nobody' + singular verb",
+                "Used 'something / anything / nothing'",
+                "Used 'somewhere / anywhere / nowhere'",
+                "Included 2+ holiday buzzwords (cozy, awkward, etc.)"
+            ];
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                        <p class="text-sm sm:text-base text-slate-600">
+                            🎙️ <strong>Festive Speaking Challenge:</strong> Spin/pick a scenario, set the timer, and tick off your grammar & vocab goals!
+                        </p>
+                        <button onclick="spinSpeakingScenario()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-champagne-400 hover:bg-champagne-500 text-pine-950 font-bold text-xs shadow-xs transition">
+                            <i data-lucide="shuffle" class="w-4 h-4"></i>
+                            <span>Spin Random Scenario</span>
+                        </button>
+                    </div>
+
+                    <!-- Scenario Selector Pills -->
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        ${scenarios.map((s, i) => `
+                            <button onclick="state.speakingIdx=${i}; renderCurrentStage();" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                                state.speakingIdx === i ? 'bg-pine-900 text-champagne-300' : 'bg-parchment-100 text-pine-900 hover:bg-parchment-200'
+                            }">#${i + 1}</button>
+                        `).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Scenario Card + Live Checklist -->
+                        <div class="lg:col-span-2 p-6 rounded-3xl bg-parchment-50 border border-parchment-200 flex flex-col justify-between">
+                            <div>
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cranberry-500 text-white">${active.tag}</span>
+                                <h3 class="font-serif text-2xl font-bold text-pine-900 mt-3 mb-2">${active.title}</h3>
+                                <p class="text-slate-800 text-sm sm:text-base leading-relaxed">${active.prompt}</p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-parchment-200">
+                                <span class="font-mono text-xs font-bold uppercase text-pine-900 block mb-2.5">✅ Target Checklist (Tick as you speak!):</span>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    ${checklistTargets.map((item, idx) => `
+                                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-parchment-200 cursor-pointer text-xs font-medium text-pine-900">
+                                            <input type="checkbox" ${state.speakingChecklist[idx] ? 'checked' : ''} onchange="state.speakingChecklist[${idx}]=this.checked; renderCurrentStage();" class="accent-cranberry-500 w-4 h-4 rounded" />
+                                            <span>${item}</span>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 60s / 90s Timer Widget -->
+                        <div class="p-6 rounded-3xl bg-pine-900 text-parchment-50 flex flex-col items-center justify-center text-center border border-pine-700">
+                            <span class="font-mono text-xs uppercase tracking-widest text-champagne-400 font-bold mb-2">Speaking Timer</span>
+                            <div class="flex gap-1.5 mb-2">
+                                <button onclick="setTimerPreset(60)" class="font-mono text-xs px-2.5 py-1 rounded-lg ${state.timerDuration === 60 ? 'bg-cranberry-500 text-white font-bold' : 'bg-pine-800 text-parchment-200'}">60s</button>
+                                <button onclick="setTimerPreset(90)" class="font-mono text-xs px-2.5 py-1 rounded-lg ${state.timerDuration === 90 ? 'bg-cranberry-500 text-white font-bold' : 'bg-pine-800 text-parchment-200'}">90s</button>
+                            </div>
+                            <div id="speakingTimerText" class="font-mono text-5xl font-bold my-3 text-champagne-300">${formattedTime}</div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="toggleTimer()" id="timerBtn" class="px-4 py-2 rounded-xl bg-cranberry-500 hover:bg-cranberry-600 text-white text-xs font-bold transition">
+                                    ${state.timerRunning ? 'Pause' : 'Start Timer'}
+                                </button>
+                                <button onclick="resetTimer()" class="px-3 py-2 rounded-xl bg-pine-800 hover:bg-pine-700 text-parchment-100 text-xs font-bold transition">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function spinSpeakingScenario() {
+            let next = Math.floor(Math.random() * 4);
+            if (next === state.speakingIdx) next = (next + 1) % 4;
+            state.speakingIdx = next;
+            resetTimer();
+            showToast(`Scenario #${next + 1} selected!`, "🎲");
+            renderCurrentStage();
+        }
+
+        function setTimerPreset(sec) {
+            stopTimer();
+            state.timerDuration = sec;
+            state.timerRemaining = sec;
+            renderCurrentStage();
+        }
+
+        function toggleTimer() {
+            if (state.timerRunning) {
+                stopTimer();
+            } else {
+                state.timerRunning = true;
+                state.timerInterval = setInterval(() => {
+                    if (state.timerRemaining > 0) {
+                        state.timerRemaining--;
+                        const el = document.getElementById('speakingTimerText');
+                        if (el) {
+                            const m = Math.floor(state.timerRemaining / 60);
+                            const s = state.timerRemaining % 60;
+                            el.textContent = `${m}:${s < 10 ? '0' + s : s}`;
+                        }
+                    } else {
+                        stopTimer();
+                        showToast("Time's up! Awesome festive fluency!", "🎉");
+                    }
+                }, 1000);
+            }
+            const btn = document.getElementById('timerBtn');
+            if (btn) btn.textContent = state.timerRunning ? 'Pause' : 'Start Timer';
+        }
+
+        function stopTimer() {
+            state.timerRunning = false;
+            clearInterval(state.timerInterval);
+        }
+
+        function resetTimer() {
+            stopTimer();
+            state.timerRemaining = state.timerDuration;
+            renderCurrentStage();
+        }
+
+        // --- STAGE 9: WRAP-UP / EXIT TICKET ---
+        function renderStage9() {
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-parchment-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <!-- Left: Festive Reflection Prompts -->
+                        <div>
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cranberry-600">Holiday Exit Ticket</span>
+                            <h3 class="font-serif text-2xl font-bold text-pine-900 mt-1 mb-4">Your Festive Reflection Card</h3>
+
+                            <!-- Lesson Vibe Rating -->
+                            <div class="mb-4">
+                                <label class="block font-mono text-xs font-bold uppercase text-pine-900 mb-1.5">Rate today's lesson vibe:</label>
+                                <div class="flex gap-2">
+                                    ${[1, 2, 3, 4, 5].map(star => `
+                                        <button onclick="state.lessonRating=${star}; renderCurrentStage();" class="px-3 py-1.5 rounded-xl border text-sm transition ${
+                                            state.lessonRating >= star
+                                                ? 'bg-champagne-400 border-champagne-500 text-pine-950 font-bold'
+                                                : 'bg-parchment-50 border-parchment-200 text-slate-400'
+                                        }">🎄</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 mb-5">
+                                <div>
+                                    <label class="block font-mono text-xs font-bold uppercase text-pine-900 mb-1">
+                                        1. Something I learned today...
+                                    </label>
+                                    <input type="text" value="${state.exitLearned}" oninput="state.exitLearned=this.value"
+                                        placeholder="e.g., Everyone takes a singular verb, and Secret Santa!"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-parchment-300 text-sm focus:outline-none focus:border-pine-800" />
+                                </div>
+                                <div>
+                                    <label class="block font-mono text-xs font-bold uppercase text-pine-900 mb-1">
+                                        2. Somewhere I want to go / Something I want to do this winter...
+                                    </label>
+                                    <input type="text" value="${state.exitWinterPlan}" oninput="state.exitWinterPlan=this.value"
+                                        placeholder="e.g., Somewhere snowy to ice skate with friends!"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-parchment-300 text-sm focus:outline-none focus:border-pine-800" />
+                                </div>
+                            </div>
+
+                            <button onclick="stampHolidayBadge()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-cranberry-500 hover:bg-cranberry-600 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>Stamp Official Holiday Master Badge!</span>
+                            </button>
+                        </div>
+
+                        <!-- Right: Official Holiday Boarding Pass / Certificate -->
+                        <div id="badgeCard" class="rounded-3xl bg-pine-900 text-parchment-50 p-6 sm:p-7 border-4 border-champagne-400/70 shadow-xl relative overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-pine-700 pb-4 mb-4">
+                                <div>
+                                    <span class="font-mono text-[10px] uppercase tracking-widest text-champagne-400">Official Winter Edition Pass</span>
+                                    <h4 class="font-serif text-xl font-bold tracking-wide">HOLIDAY BOARDING PASS</h4>
+                                </div>
+                                <i data-lucide="sparkles" class="w-7 h-7 text-champagne-400"></i>
+                            </div>
+
+                            <div class="space-y-2.5 text-xs font-mono text-parchment-200">
+                                <div>LEVEL: <span class="text-white font-bold">TEEN A2+ / B1</span></div>
+                                <div>GRAMMAR: <span class="text-white font-bold">INDEFINITE PRONOUNS</span></div>
+                                <div>LEARNED: <span class="text-champagne-300">${state.exitLearned || "Pending entry..."}</span></div>
+                                <div>WINTER GOAL: <span class="text-champagne-300">${state.exitWinterPlan || "Pending entry..."}</span></div>
+                            </div>
+
+                            <!-- Stamp Box + Confetti Layer -->
+                            <div id="stampZone" class="mt-6 h-32 rounded-2xl border-2 border-dashed border-pine-600 flex items-center justify-center relative bg-pine-950/50 overflow-hidden">
+                                ${state.badgeStamped ? `
+                                    <div class="stamp-animate border-4 border-champagne-400 text-champagne-300 rounded-2xl px-5 py-2.5 text-center transform -rotate-6 select-none bg-pine-900/90 shadow-lg">
+                                        <div class="font-mono text-[10px] font-bold tracking-widest uppercase text-cranberry-400">Certified Achievement</div>
+                                        <div class="font-serif text-lg sm:text-xl font-extrabold tracking-wide">HOLIDAY ENGLISH MASTER 2026 🎄</div>
+                                        <div class="font-mono text-[10px] text-parchment-200">EVERYONE APPROVED!</div>
+                                    </div>
+                                ` : `
+                                    <span class="font-mono text-xs text-parchment-300/60 text-center px-4">Complete your exit ticket & click Stamp to certify!</span>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function stampHolidayBadge() {
+            state.badgeStamped = true;
+            showToast("Holiday English Master 2026 stamped!", "🎉");
+            renderCurrentStage();
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const zone = document.getElementById('stampZone');
+            if (!zone) return;
+            const colors = ['#D4A359', '#C83E3B', '#FAF6F0', '#34D399'];
+            for (let i = 0; i < 24; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.top = '-10px';
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDelay = `${Math.random() * 0.35}s`;
+                zone.appendChild(piece);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
